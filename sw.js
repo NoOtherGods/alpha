@@ -1,12 +1,12 @@
 // No Other Gods, offline (the shell, alpha 3.1): the public build installs this. The game is a few files; keep them, so it
 // opens with no network. The page itself comes from the network when there is one (so an update shows on the next open)
 // and from the store when there isn't. tools/public.js stamps VERSION with each build, which clears the old store.
-const VERSION = "7f64745ade",
+const VERSION = "25070d0f8d",
   STORE = "nog-" + VERSION,
   FILES = [
     "./",
     "index.html",
-    "text.js",
+    "text.js?v=752285805d",
     "manifest.webmanifest",
     "icons/icon-192.png",
     "icons/icon-512.png",
@@ -36,6 +36,8 @@ self.addEventListener("fetch", e => {
     font = /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if (!same && !font) return;
   if (r.mode === "navigate") {
+    // only the game's own page is kept: the last version (old/) and the test pages live under this one, and would take its place offline
+    if (!/^(index\.html)?$/.test(u.pathname.slice(new URL("./", location.href).pathname.length))) return;
     // the page: the network first (an update), the store when offline
     e.respondWith(
       fetch(r)

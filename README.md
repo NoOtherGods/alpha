@@ -4,7 +4,7 @@ A text and ASCII god simulator. You're a small village god nobody much believes 
 
 **Play it: https://noothergods.github.io/alpha/**
 
-It's made for a phone. Your game saves in your browser, on that device. There's no AI on this page: the game writes its own plain lines.
+It's made for a phone. Your game saves in your browser, on that device. An AI reads what you type and tells the story; the game itself decides what happens. You can turn it off in the Menu.
 
 This is an alpha, so expect rough edges.
 
