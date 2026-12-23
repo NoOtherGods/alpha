@@ -1,12 +1,13 @@
 // No Other Gods, offline (the shell, alpha 3.1): the public build installs this. The game is a few files; keep them, so it
 // opens with no network. The page itself comes from the network when there is one (so an update shows on the next open)
 // and from the store when there isn't. tools/public.js stamps VERSION with each build, which clears the old store.
-const VERSION = "5106347074",
+const VERSION = "cb174eb5e2",
   STORE = "nog-" + VERSION,
+  FILMS = "nogfilm-1", // the films' sound: big, and the same from one build to the next, so an update keeps it
   FILES = [
     "./",
     "index.html",
-    "text.js?v=9f1d9d4bf8",
+    "text.js?v=fd1ddcc91b",
     "manifest.webmanifest",
     "icons/icon-192.png",
     "icons/icon-512.png",
@@ -58,7 +59,7 @@ self.addEventListener("fetch", e => {
         fetch(r).then(res => {
           if (res.ok || res.type === "opaque") {
             const copy = res.clone();
-            caches.open(STORE).then(c => c.put(r, copy));
+            caches.open(/\.mp3$/.test(u.pathname) ? FILMS : STORE).then(c => c.put(r, copy));
           }
           return res;
         }),
