@@ -1,13 +1,13 @@
 // No Other Gods, offline (the shell, alpha 3.1): the public build installs this. The game is a few files; keep them, so it
 // opens with no network. The page itself comes from the network when there is one (so an update shows on the next open)
 // and from the store when there isn't. tools/public.js stamps VERSION with each build, which clears the old store.
-const VERSION = "a5044c2f21",
+const VERSION = "16d32dba5c",
   STORE = "nog-" + VERSION,
   FILMS = "nogfilm-1", // the films' sound: big, and the same from one build to the next, so an update keeps it
   FILES = [
     "./",
     "index.html",
-    "text.js?v=fd1ddcc91b",
+    "text.js?v=1de5f7512d",
     "manifest.webmanifest",
     "icons/icon-192.png",
     "icons/icon-512.png",
@@ -36,6 +36,7 @@ self.addEventListener("fetch", e => {
     same = u.origin === location.origin,
     font = /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if (!same && !font) return;
+  if (/\/music\/[\w-]+\.mp3$/.test(u.pathname)) return; // the songs: 33 MB in all, so they're never kept here. With no network it's just quiet
   if (r.mode === "navigate") {
     // only the game's own page is kept: the last version (old/) and the test pages live under this one, and would take its place offline
     if (!/^(index\.html)?$/.test(u.pathname.slice(new URL("./", location.href).pathname.length))) return;
